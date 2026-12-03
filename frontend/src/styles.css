@@ -446,3 +446,90 @@ td {
     padding: 0;
   }
 }
+
+/* Autenticação */
+
+.menu-usuario {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.botao-sair {
+  border: 0;
+  cursor: pointer;
+  background: transparent;
+}
+
+.tipo-usuario {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #3f5667;
+  background: #e3ecf2;
+  font-size: 0.75rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.tipo-usuario.admin {
+  color: #7a4a00;
+  background: #ffe7b8;
+}
+
+.painel-acesso {
+  width: min(440px, 100%);
+  margin: 24px auto;
+}
+
+.texto-apoio {
+  color: #5b6d7b;
+}
+
+.formulario-acesso {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.formulario-acesso label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #344d60;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.formulario-acesso .botao {
+  margin-top: 4px;
+}
+
+.botao:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.texto-alternativo {
+  margin: 20px 0 0;
+  color: #5b6d7b;
+  text-align: center;
+}
+
+.texto-alternativo a {
+  color: #176c9f;
+  font-weight: 700;
+}
+
+.carregando {
+  color: #5b6d7b;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .menu-usuario {
+    width: 100%;
+  }
+}

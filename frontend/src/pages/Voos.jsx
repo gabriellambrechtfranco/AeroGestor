@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../api";
+import { useAutenticacao } from "../autenticacao";
 import Mensagem from "../components/Mensagem";
 
 const formularioVazio = {
@@ -34,6 +35,7 @@ function formatarPreco(valor) {
 }
 
 function Voos() {
+  const { ehAdmin } = useAutenticacao();
   const [voos, setVoos] = useState([]);
   const [aeroportos, setAeroportos] = useState([]);
   const [aeronaves, setAeronaves] = useState([]);
@@ -299,9 +301,11 @@ function Voos() {
                     <button className="botao-link" onClick={() => editar(voo)} type="button">
                       Editar
                     </button>
-                    <button className="botao-link perigo" onClick={() => remover(voo)} type="button">
-                      Remover
-                    </button>
+                    {ehAdmin && (
+                      <button className="botao-link perigo" onClick={() => remover(voo)} type="button">
+                        Remover
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}

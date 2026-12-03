@@ -4,9 +4,11 @@ const {
   Aeroporto,
   Aeronave,
   Reserva,
+  Usuario,
   Voo,
   sequelize,
 } = require("../src/models");
+const AutenticacaoService = require("../src/services/AutenticacaoService");
 
 const aeroportosMock = [
   {
@@ -182,6 +184,28 @@ async function buscarOuCriar(Modelo, campoUnico, dados, transaction) {
   return { registro, criado };
 }
 
+async function criarAdministrador(transaction) {
+  if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_SENHA) {
+    console.warn("ADMIN_EMAIL/ADMIN_SENHA não definidos: administrador não criado.");
+    return false;
+  }
+
+  const email = AutenticacaoService.normalizarEmail(process.env.ADMIN_EMAIL);
+  const senha = AutenticacaoService.validarSenha(process.env.ADMIN_SENHA);
+  const [, criado] = await Usuario.findOrCreate({
+    where: { email },
+    defaults: {
+      nome: process.env.ADMIN_NOME || "Administrador",
+      email,
+      senha_hash: await AutenticacaoService.gerarHash(senha),
+      tipo: "ADMIN",
+    },
+    transaction,
+  });
+
+  return criado;
+}
+
 async function alimentarBanco() {
   await sequelize.authenticate();
 
@@ -257,6 +281,8 @@ async function alimentarBanco() {
       if (resultado.criado) criados.reservas += 1;
     }
 
+    criados.administrador = await criarAdministrador(transaction);
+
     return criados;
   });
 
@@ -265,6 +291,7 @@ async function alimentarBanco() {
   console.log(`- ${resumo.aeronaves} aeronaves novas`);
   console.log(`- ${resumo.voos} voos novos`);
   console.log(`- ${resumo.reservas} reservas novas`);
+  console.log(`- administrador ${resumo.administrador ? "criado" : "já existente ou não configurado"}`);
 }
 
 alimentarBanco()

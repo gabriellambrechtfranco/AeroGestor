@@ -7,7 +7,7 @@ async function verificarBanco() {
     SELECT table_name
       FROM information_schema.tables
      WHERE table_schema = 'public'
-       AND table_name IN ('aeroportos', 'aeronaves', 'voos', 'reservas')
+       AND table_name IN ('aeroportos', 'aeronaves', 'voos', 'reservas', 'usuarios')
      ORDER BY table_name
   `);
 
@@ -27,6 +27,8 @@ async function verificarBanco() {
     SELECT 'voos', COUNT(*)::integer FROM voos
     UNION ALL
     SELECT 'reservas', COUNT(*)::integer FROM reservas
+    UNION ALL
+    SELECT 'usuarios', COUNT(*)::integer FROM usuarios
     ORDER BY tabela
   `);
 
